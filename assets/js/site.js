@@ -37,34 +37,53 @@ const projectImages = [
   { src: "assets/images/klip-lok-roof-solar-panel-installation-modern-home-irene-theotech-global-technicians.webp", title: "Solar Panels Installed on a Klip-Lok Roof" }
 ];
 
+let activeGalleryColumns = 0;
+
+function getVisibleColumnCount(columns) {
+  return columns.filter((col) => window.getComputedStyle(col).display !== "none").length;
+}
+
 function buildGallery() {
   const columns = [...document.querySelectorAll(".gallery-column")];
   if (!columns.length) return;
 
-  const groups = [[], [], []];
-  projectImages.forEach((project, index) => groups[index % 3].push(project));
+  const visibleCount = getVisibleColumnCount(columns) || 3;
+  if (visibleCount === activeGalleryColumns) return;
+  activeGalleryColumns = visibleCount;
+
+  const groups = Array.from({ length: visibleCount }, () => []);
+  projectImages.forEach((project, index) => {
+    groups[index % visibleCount].push(project);
+  });
 
   columns.forEach((column, index) => {
-    const makeCard = (project) => {
+    column.replaceChildren();
+    if (index >= visibleCount) return;
+
+    const makeCard = (project, isDuplicate) => {
       const card = document.createElement("figure");
       card.className = "gallery-item";
+      if (isDuplicate) card.setAttribute("aria-hidden", "true");
+
       const img = document.createElement("img");
       img.src = project.src;
-      img.alt = project.title;
+      img.alt = isDuplicate ? "" : project.title;
       img.loading = "lazy";
       img.decoding = "async";
       img.width = 720;
       img.height = 480;
+
       const caption = document.createElement("figcaption");
       caption.className = "gallery-caption";
       caption.textContent = project.title;
+
       card.append(img, caption);
       return card;
     };
 
-    const firstRun = groups[index].map(makeCard);
-    const secondRun = groups[index].map(makeCard);
-    [...firstRun, ...secondRun].forEach(card => column.appendChild(card));
+    const firstRun = groups[index].map((project) => makeCard(project, false));
+    const secondRun = groups[index].map((project) => makeCard(project, true));
+    [...firstRun, ...secondRun].forEach((card) => column.appendChild(card));
   });
 }
 
@@ -88,12 +107,29 @@ function setupNavigation() {
     document.body.classList.toggle("menu-open", !isOpen);
   });
 
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   window.addEventListener("resize", () => {
     if (window.innerWidth > 760) closeMenu();
+    buildGallery();
   });
-  document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
+  });
+}
+
+function setupServiceLinks() {
+  const serviceSelect = document.getElementById("service-select");
+  if (!serviceSelect) return;
+
+  document.querySelectorAll(".service-card a[data-service]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetService = link.getAttribute("data-service");
+      if (!targetService) return;
+      const hasOption = [...serviceSelect.options].some((opt) => opt.value === targetService || opt.text === targetService);
+      if (hasOption) {
+        serviceSelect.value = targetService;
+      }
+    });
   });
 }
 
@@ -102,13 +138,13 @@ function setupEnquiryForm() {
   const status = document.getElementById("form-status");
   if (!form) return;
 
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
 
     const values = new FormData(form);
     const message = [
-      "Hello Theotec Global Technicians, I would like to make an enquiry.",
+      "Hello Theotech Global Technicians, I would like to make an enquiry.",
       "",
       `Name: ${values.get("name")}`,
       `Contact number: ${values.get("phone")}`,
@@ -125,7 +161,7 @@ function setupEnquiryForm() {
 
     if (opened) {
       opened.opener = null;
-      status.textContent = "WhatsApp has opened with your enquiry. Review the message and press Send to contact Theotec.";
+      status.textContent = "WhatsApp has opened with your enquiry. Review the message and press Send to contact Theotech Global Technicians.";
     } else {
       status.textContent = "Your enquiry is ready. ";
       const fallbackLink = document.createElement("a");
@@ -146,6 +182,7 @@ function setCurrentYear() {
 document.addEventListener("DOMContentLoaded", () => {
   buildGallery();
   setupNavigation();
+  setupServiceLinks();
   setupEnquiryForm();
   setCurrentYear();
 });
