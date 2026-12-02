@@ -268,6 +268,29 @@ h2 em {
   border-radius: 14px;
 }
 
+@media (min-width: 981px) {
+  .header-inner {
+    width: min(1440px, calc(100% - 32px));
+    padding: 8px 12px 8px 0;
+  }
+
+  .brand {
+    width: 224px;
+    height: 84px;
+    padding: 4px 20px;
+    justify-content: center;
+    background: linear-gradient(135deg, #051329 0%, #0a1d3d 50%, #051329 100%);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 6px 18px rgba(10, 29, 61, 0.16);
+  }
+
+  .brand img {
+    height: 100%;
+    width: auto;
+    border-radius: 8px;
+  }
+}
+
 .primary-nav {
   display: flex;
   align-items: center;
@@ -463,21 +486,24 @@ h2 em {
 .proof-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 70px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  margin-top: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background-color: var(--navy);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(212, 175, 55, 0.14) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.14) 0 1px, transparent 1px 36px),
+    linear-gradient(135deg, rgba(18, 43, 87, 0.85) 0%, rgba(10, 29, 61, 0.96) 55%, rgba(6, 18, 41, 0.98) 100%);
+  box-shadow: 0 16px 38px rgba(10, 29, 61, 0.16);
 }
 
 .proof-row > div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 22px 24px;
-  border-right: 1px solid var(--line);
-}
-
-.proof-row > div:first-child {
-  padding-left: 0;
+  gap: 5px;
+  padding: 26px 28px;
+  border-right: 1px solid rgba(212, 175, 55, 0.28);
 }
 
 .proof-row > div:last-child {
@@ -485,13 +511,14 @@ h2 em {
 }
 
 .proof-row strong {
-  color: var(--navy);
-  font: 700 1.02rem "Manrope", Arial, sans-serif;
+  color: var(--gold-light);
+  font: 700 1.06rem "Manrope", Arial, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .proof-row span {
-  color: var(--muted);
-  font-size: 0.82rem;
+  color: rgba(244, 247, 252, 0.9);
+  font-size: 0.84rem;
 }
 
 /* Services: 9 separated, uniform rounded cards */
@@ -1580,9 +1607,9 @@ h2 em {
 
   .proof-row > div,
   .proof-row > div:first-child {
-    padding: 13px 0;
+    padding: 16px 20px;
     border-right: 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
   }
 
   .proof-row > div:last-child {
