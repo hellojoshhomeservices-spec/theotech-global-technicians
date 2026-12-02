@@ -1167,30 +1167,23 @@ h2 em {
 
 .footer-main {
   display: grid;
-  grid-template-columns: 1.15fr 1.45fr 0.8fr 0.9fr;
+  grid-template-columns: 1.55fr 0.85fr 1fr;
   gap: 44px;
   padding-top: 56px;
   padding-bottom: 44px;
 }
 
-.footer-brand {
-  display: inline-block;
-  width: 210px;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-}
-
-.footer-brand img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 14px;
+.footer-title {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-light);
+  font: 700 1.02rem "Manrope", Arial, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .footer-blurb p {
-  max-width: 310px;
-  margin: 8px 0 12px;
+  max-width: 340px;
+  margin: 0 0 12px;
   color: rgba(255, 255, 255, 0.86);
   font-size: 0.88rem;
 }
@@ -1309,7 +1302,7 @@ h2 em {
   }
 
   .footer-main {
-    grid-template-columns: 1fr 1.3fr 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
     gap: 24px;
   }
 }
@@ -1565,8 +1558,8 @@ h2 em {
     gap: 28px 20px;
   }
 
-  .footer-brand {
-    width: 175px;
+  .footer-blurb {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1657,7 +1650,7 @@ h2 em {
 
   .footer-blurb {
     grid-column: 1 / -1;
-    grid-row: 2;
+    grid-row: 1;
   }
 
   .footer-bottom {
