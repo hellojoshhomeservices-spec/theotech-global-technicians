@@ -179,10 +179,21 @@ function setCurrentYear() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
+function setupBackToTop() {
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   buildGallery();
   setupNavigation();
   setupServiceLinks();
   setupEnquiryForm();
+  setupBackToTop();
   setCurrentYear();
 });
